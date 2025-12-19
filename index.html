@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanaya Shekatkar - UX Designer</title>
+    
+    <!-- Press Start 2P Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <!-- Preload theme-specific avatar images for smooth transitions -->
+    <!-- Order: Pokémon (default/priority) → Mario → Doraemon -->
+    <link rel="preload" href="avatar-pokemon.png" as="image">
+    <link rel="preload" href="avatar-mario.png" as="image">
+    <link rel="preload" href="avatar-doraemon.png" as="image">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <script src="js/theme-switcher.js"></script>
+    <style>
+        /* Screen reader only content */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="cv.html" class="nav-link">CV</a>
+            </div>
+            
+            <!-- Theme Switcher - Order: Pokémon (default) → Mario → Doraemon -->
+            <div class="theme-switcher" role="group" aria-label="Theme switcher">
+                <button 
+                    class="theme-btn" 
+                    data-theme="pokemon"
+                    aria-label="Switch to Pokémon theme"
+                    aria-pressed="true">
+                    Pokémon
+                </button>
+                <button 
+                    class="theme-btn" 
+                    data-theme="mario"
+                    aria-label="Switch to Mario theme"
+                    aria-pressed="false">
+                    Mario
+                </button>
+                <button 
+                    class="theme-btn" 
+                    data-theme="doraemon"
+                    aria-label="Switch to Doraemon theme"
+                    aria-pressed="false">
+                    Doraemon
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="hero-section">
+        <div class="hero-container">
+            <div class="pixel-border">
+                <div class="hero-content">
+                    <!-- 1. NAME - Always visible, never changes -->
+                    <h1 class="hero-title">Tanaya Shekatkar</h1>
+                    
+                    <!-- 2. ROLE - Always visible, never changes -->
+                    <p class="hero-subtitle">UX Designer</p>
+                    
+                    <!-- 3. AVATAR - Theme-based image (Pokémon/Mario/Doraemon) -->
+                    <div class="profile-image-container">
+                        <!-- Pokémon theme avatar (default) -->
+                        <img 
+                            src="avatar-pokemon.png" 
+                            alt="Tanaya Shekatkar - UX Designer" 
+                            class="profile-image" 
+                            data-theme-image="pokemon">
+                        
+                        <!-- Mario theme avatar -->
+                        <img 
+                            src="avatar-mario.png" 
+                            alt="Tanaya Shekatkar - UX Designer" 
+                            class="profile-image" 
+                            data-theme-image="mario">
+                        
+                        <!-- Doraemon theme avatar -->
+                        <img 
+                            src="avatar-doraemon.png" 
+                            alt="Tanaya Shekatkar - UX Designer" 
+                            class="profile-image" 
+                            data-theme-image="doraemon">
+                    </div>
+                    
+                    <!-- 4. ONE-LINER - Theme-based subheading, sits below image -->
+                    <!-- This is theme flavor text, changes with theme -->
+                    <div class="hero-oneliner">
+                        <!-- Pokémon theme one-liner (default) -->
+                        <p class="oneliner-text" data-theme-oneliner="pokemon">
+                            I explore problems, train my skills, and evolve ideas into usable designs.
+                        </p>
+                        
+                        <!-- Mario theme one-liner -->
+                        <p class="oneliner-text" data-theme-oneliner="mario">
+                            I jump into problems, clear obstacles, and design smooth user journeys.
+                        </p>
+                        
+                        <!-- Doraemon theme one-liner -->
+                        <p class="oneliner-text" data-theme-oneliner="doraemon">
+                            I use simple ideas and smart design to solve everyday user problems.
+                        </p>
+                    </div>
+                    
+                    <!-- 5. DESCRIPTION - Core information, ALWAYS visible, NEVER changes -->
+                    <!-- This is NOT the one-liner. This is the main description. Keep both. -->
+                    <div class="hero-description">
+                        <p>Currently UX Designer (Working Student) at SAP Signavio with 3+ years of experience building intuitive, scalable digital products for SaaS, B2B, and AI-powered platforms.</p>
+                        <p>Master's student in User Experience Design at Technische Hochschule Ingolstadt.</p>
+                    </div>
+                    
+                    <div class="hero-actions">
+                        <a href="cv.html" class="btn-primary">
+                            <span class="btn-text">View CV</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                        <a href="https://tanayaux.wixstudio.com/website" target="_blank" class="btn-secondary">
+                            <span class="btn-text">Full Portfolio</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Quick Links -->
+            <div class="quick-links">
+                <a href="mailto:tanaya.ux@gmail.com" class="quick-link">Email</a>
+                <a href="https://www.linkedin.com/in/tanaya-shekatkar" target="_blank" class="quick-link">LinkedIn</a>
+                <a href="https://github.com/your-username" target="_blank" class="quick-link">GitHub</a>
+                <a href="https://medium.com/@tanayaux" target="_blank" class="quick-link">Medium</a>
+                <a href="https://www.behance.net/tanayashekatkar" target="_blank" class="quick-link">Behance</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>© 2025 Tanaya Shekatkar • Built with pixel-perfect precision</p>
+    </footer>
+</body>
+</html>
+

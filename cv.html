@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats - Tanaya Shekatkar</title>
+    
+    <!-- Press Start 2P Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <script src="js/theme-switcher.js"></script>
+    <style>
+        /* Screen reader only content */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="cv.html" class="nav-link active">CV</a>
+            </div>
+            
+            <!-- Theme Switcher - Order: Pokémon (default) → Mario → Doraemon -->
+            <div class="theme-switcher" role="group" aria-label="Theme switcher">
+                <button 
+                    class="theme-btn" 
+                    data-theme="pokemon"
+                    aria-label="Switch to Pokémon theme"
+                    aria-pressed="true">
+                    Pokémon
+                </button>
+                <button 
+                    class="theme-btn" 
+                    data-theme="mario"
+                    aria-label="Switch to Mario theme"
+                    aria-pressed="false">
+                    Mario
+                </button>
+                <button 
+                    class="theme-btn" 
+                    data-theme="doraemon"
+                    aria-label="Switch to Doraemon theme"
+                    aria-pressed="false">
+                    Doraemon
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CV Content -->
+    <main class="cv-main">
+        <div class="cv-container">
+            
+            <!-- Page Header -->
+            <header class="cv-header">
+                <h1 class="cv-title">Curriculum Vitae</h1>
+                <div class="cv-intro">
+                    <p><strong>Name:</strong> Tanaya Mangesh Shekatkar</p>
+                    <p><strong>Role:</strong> UX Designer</p>
+                    <p><strong>Current Position:</strong> UX Designer (Working Student) at SAP Signavio</p>
+                    <p><strong>Experience:</strong> 3+ Years</p>
+                </div>
+                <a href="#" class="btn-download" aria-label="Download CV as PDF">
+                    <span class="btn-text">Download CV</span>
+                    <span class="btn-arrow">↓</span>
+                </a>
+            </header>
+
+            <!-- About Section -->
+            <section class="cv-section">
+                <h2 class="section-title">About</h2>
+                <div class="pixel-box">
+                    <p>UX/UI Designer with 3+ years of professional experience in building intuitive, scalable digital products for SaaS, B2B, and AI-powered platforms. Currently working as UX Designer (Working Student) at SAP Signavio while pursuing a Master's in User Experience Design at Technische Hochschule Ingolstadt. Skilled in Figma, prototyping, and usability testing, with strong knowledge of user research methods, design systems, and agile collaboration.</p>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section class="cv-section">
+                <h2 class="section-title">Work Experience</h2>
+                
+                <article class="experience-item">
+                    <div class="exp-header">
+                        <h3 class="exp-title">SAP Signavio</h3>
+                        <span class="exp-badge">Current</span>
+                    </div>
+                    <p class="exp-role">UX Designer (Working Student)</p>
+                    <p class="exp-meta">Germany • Present</p>
+                    <ul class="exp-achievements">
+                        <li>Working as UX Designer supporting SAP Signavio's product design initiatives.</li>
+                    </ul>
+                </article>
+
+                <article class="experience-item">
+                    <div class="exp-header">
+                        <h3 class="exp-title">StrategyConnect</h3>
+                        <span class="exp-badge">2024-2025</span>
+                    </div>
+                    <p class="exp-role">UX Designer & Consultant</p>
+                    <p class="exp-meta">Dubai, UAE • Jul 2024 - Feb 2025 • 8 Months</p>
+                    <ul class="exp-achievements">
+                        <li>Designed Marvin, an AI-powered consultant workflow assistant, simplifying processes into user-friendly interfaces.</li>
+                        <li>Conducted user interviews, usability testing, and research synthesis to validate features.</li>
+                        <li>Built wireframes, prototypes, and high-fidelity designs in Figma.</li>
+                        <li>Collaborated with developers and PMs in an agile environment to ensure seamless handoff.</li>
+                    </ul>
+                </article>
+
+                <article class="experience-item">
+                    <div class="exp-header">
+                        <h3 class="exp-title">Ellenox Pvt. Ltd.</h3>
+                        <span class="exp-badge">2022-2024</span>
+                    </div>
+                    <p class="exp-role">Visual & UX Designer</p>
+                    <p class="exp-meta">Hyderabad, India • Apr 2022 - Jun 2024 • 2 years, 2 Months</p>
+                    <ul class="exp-achievements">
+                        <li>Designed responsive SaaS and B2B applications, improving usability and engagement.</li>
+                        <li>Maintained a design system for UI consistency across web platforms.</li>
+                        <li>Conducted user testing and A/B testing, integrating findings into design iterations.</li>
+                        <li>Partnered with developers and product teams to balance design and technical constraints.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- Education Section -->
+            <section class="cv-section">
+                <h2 class="section-title">Education</h2>
+                
+                <article class="education-item">
+                    <h3 class="edu-title">Master's in User Experience Design</h3>
+                    <p class="edu-school">Technische Hochschule Ingolstadt, Germany</p>
+                    <p class="edu-meta">Mar 2025 - Present</p>
+                </article>
+
+                <article class="education-item">
+                    <h3 class="edu-title">Bachelor of Engineering</h3>
+                    <p class="edu-school">Savitribai Phule Pune University</p>
+                    <p class="edu-meta">Dec 2020 - Jul 2023 • CGPA: 9.02 / 10</p>
+                </article>
+
+                <article class="education-item">
+                    <h3 class="edu-title">Diploma in Computer Engineering</h3>
+                    <p class="edu-school">Cusrow Wadia Institute of Technology, Pune</p>
+                    <p class="edu-meta">Aug 2017 - Oct 2020 • Percentage: 85.75%</p>
+                </article>
+            </section>
+
+            <!-- Skills Section -->
+            <section class="cv-section">
+                <h2 class="section-title">Skills</h2>
+                
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">UX Design & Research</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Wireframes</span>
+                            <span class="skill-tag">Prototypes</span>
+                            <span class="skill-tag">User Research</span>
+                            <span class="skill-tag">Usability Testing</span>
+                            <span class="skill-tag">User Journeys</span>
+                            <span class="skill-tag">A/B Testing</span>
+                            <span class="skill-tag">Data Analysis</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">Design & Strategy</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Information Architecture</span>
+                            <span class="skill-tag">Interaction Design</span>
+                            <span class="skill-tag">UX Strategy</span>
+                            <span class="skill-tag">Customer Experience</span>
+                            <span class="skill-tag">Design Systems</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">Tools & Technologies</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Adobe XD</span>
+                            <span class="skill-tag">Miro</span>
+                            <span class="skill-tag">Jira</span>
+                            <span class="skill-tag">Confluence</span>
+                            <span class="skill-tag">Framer</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">AI & Emerging Tech</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">ChatGPT</span>
+                            <span class="skill-tag">AI-Powered Tools</span>
+                            <span class="skill-tag">Automated Testing</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications Section -->
+            <section class="cv-section">
+                <h2 class="section-title">Certifications</h2>
+                
+                <div class="certifications-grid">
+                    <div class="cert-item">
+                        <span class="cert-icon">🏆</span>
+                        <div class="cert-content">
+                            <p class="cert-name">Google UX Design Professional Certificate</p>
+                            <p class="cert-issuer">Coursera</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-item">
+                        <span class="cert-icon">🏆</span>
+                        <div class="cert-content">
+                            <p class="cert-name">Human-Centered Design</p>
+                            <p class="cert-issuer">IDEO U</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-item">
+                        <span class="cert-icon">🏆</span>
+                        <div class="cert-content">
+                            <p class="cert-name">Visual Elements of User Interface Design</p>
+                            <p class="cert-issuer">CALARTS (Coursera)</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-item">
+                        <span class="cert-icon">🏆</span>
+                        <div class="cert-content">
+                            <p class="cert-name">UI Design Foundations</p>
+                            <p class="cert-issuer">Interaction Design Foundation</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-item">
+                        <span class="cert-icon">🏆</span>
+                        <div class="cert-content">
+                            <p class="cert-name">Certified User Experience Analyst</p>
+                            <p class="cert-issuer">Accenture</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="cv-section">
+                <h2 class="section-title">Contact</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <strong>Email:</strong>
+                        <a href="mailto:tanaya.ux@gmail.com">tanaya.ux@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Location:</strong>
+                        <span>Ingolstadt, Germany</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong>
+                        <a href="tel:+4915510860599">+49 155 10860 599</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Languages:</strong>
+                        <span>English (Fluent), German (Conversational)</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>© 2025 Tanaya Shekatkar • Built with pixel-perfect precision</p>
+    </footer>
+</body>
+</html>
+

@@ -1,0 +1,1403 @@
+/* ============================================
+   THEME SYSTEM - Multi-Theme Portfolio
+   Themes: Mario (NES), Pokémon, Doraemon
+   ============================================ */
+
+/* ============================================
+   THEME 1: POKÉMON - DEFAULT
+   Yellow primary, blue accent, energetic & playful
+   ============================================ */
+:root,
+[data-theme="pokemon"] {
+    /* Pokémon Color Palette */
+    --color-primary: #F7D046;    /* electric yellow */
+    --color-accent: #2A75BB;     /* pokémon blue */
+    --color-text: #1a1a1a;       /* dark text for readability */
+    --color-bg: #ffffff;         /* clean white background */
+    --color-card-bg: #ffffff;    /* white cards */
+    --color-border: #e5e5e5;     /* subtle borders */
+    
+    /* Fonts */
+    --font-pixel: 'Press Start 2P', cursive;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* Pokémon UI Style - Rounded & Card-like */
+    --border-width: 3px;
+    --border-style: solid;
+    --border-radius: 12px;
+    --box-shadow-offset: 6px;
+    --button-transform: translateY(-2px) scale(1.02);
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+    --spacing-xl: 4rem;
+}
+
+/* ============================================
+   THEME 2: MARIO
+   Red primary, blue accent, classic & bold
+   ============================================ */
+[data-theme="mario"] {
+    /* Mario Color Palette */
+    --color-primary: #E52521;    /* mario red */
+    --color-accent: #1E4ED8;     /* mario blue */
+    --color-text: #1a1a1a;       /* dark text for readability */
+    --color-bg: #ffffff;         /* clean white background */
+    --color-card-bg: #ffffff;    /* white cards */
+    --color-border: #e5e5e5;     /* subtle borders */
+    
+    /* Fonts remain same */
+    --font-pixel: 'Press Start 2P', cursive;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* Mario UI Style - Sharp & Pixel Perfect */
+    --border-width: 4px;
+    --border-style: solid;
+    --border-radius: 0px;
+    --box-shadow-offset: 8px;
+    --button-transform: translate(2px, 2px);
+}
+
+/* ============================================
+   THEME 3: DORAEMON
+   Light blue primary, white accent, friendly & simple
+   ============================================ */
+[data-theme="doraemon"] {
+    /* Doraemon Color Palette */
+    --color-primary: #3BAFDA;    /* doraemon light blue */
+    --color-accent: #FFFFFF;     /* white accent */
+    --color-text: #1a1a1a;       /* dark text for readability */
+    --color-bg: #f8f9fa;         /* soft light gray background */
+    --color-card-bg: #ffffff;    /* white cards */
+    --color-border: #e5e5e5;     /* subtle borders */
+    
+    /* Fonts remain same */
+    --font-pixel: 'Press Start 2P', cursive;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* Doraemon UI Style - Very Rounded & Soft */
+    --border-width: 2px;
+    --border-style: solid;
+    --border-radius: 20px;
+    --box-shadow-offset: 4px;
+    --button-transform: translateY(-3px);
+}
+
+/* ============================================
+   THEME-SPECIFIC ENHANCEMENTS
+   Clean, minimal approach - let colors speak
+   ============================================ */
+
+/* Doraemon theme - Special handling for white accent visibility */
+[data-theme="doraemon"] .btn-primary:hover,
+[data-theme="doraemon"] .btn-secondary:hover {
+    color: var(--color-text);
+}
+
+[data-theme="doraemon"] .hero-subtitle {
+    color: var(--color-primary);
+}
+
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   THEME SWITCHER
+   ============================================ */
+
+.theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-xs);
+    border-radius: 20px;
+}
+
+.theme-btn {
+    font-family: var(--font-pixel);
+    font-size: 0.625rem;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: transparent;
+    color: var(--color-bg);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 12px;
+    letter-spacing: 0.05em;
+}
+
+.theme-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: var(--color-primary);
+}
+
+.theme-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    border-color: var(--color-primary);
+}
+
+.theme-btn:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+.main-nav {
+    background-color: var(--color-text);
+    border-bottom: var(--border-width) solid var(--color-border);
+    padding: var(--spacing-sm) 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex: 1;
+}
+
+.nav-link {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    color: var(--color-bg);
+    text-decoration: none;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 3px solid transparent;
+    border-radius: var(--border-radius);
+    transition: all 0.2s ease;
+    letter-spacing: 0.05em;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--color-primary);
+    border: 3px solid var(--color-primary);
+    outline: none;
+}
+
+.nav-link.active {
+    color: var(--color-primary);
+    border-bottom: 3px solid var(--color-primary);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background-color: var(--color-bg);
+    transition: background-color 0.3s ease;
+}
+
+.hero-container {
+    max-width: 800px;
+    width: 100%;
+}
+
+.pixel-border {
+    background-color: var(--color-card-bg);
+    border: var(--border-width) var(--border-style) var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: var(--spacing-lg);
+    transition: all 0.3s ease;
+}
+
+.hero-content {
+    text-align: center;
+}
+
+.profile-image-container {
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    justify-content: center;
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.profile-image {
+    width: 200px;
+    height: 200px;
+    border: var(--border-width) solid var(--color-primary);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.4s ease, border-radius 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    
+    /* Position all images absolutely on top of each other */
+    position: absolute;
+    top: 0;
+    left: 0;
+    
+    /* Hide by default */
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Show only the active theme's image */
+.profile-image.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Default fallback: Show Pokémon image if no active class (before JS loads) */
+.profile-image[data-theme-image="pokemon"] {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Once any image is active, override the default fallback */
+.profile-image.active ~ .profile-image[data-theme-image="pokemon"]:not(.active) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Mario theme - Pixelated rendering */
+[data-theme="mario"] .profile-image {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Pokémon & Doraemon - Smooth rendering */
+[data-theme="pokemon"] .profile-image,
+[data-theme="doraemon"] .profile-image {
+    image-rendering: auto;
+    border-radius: 50%;
+}
+
+[data-theme="doraemon"] .profile-image {
+    box-shadow: 
+        0 8px 16px rgba(74, 144, 226, 0.2),
+        0 2px 4px rgba(74, 144, 226, 0.1);
+}
+
+.hero-title {
+    font-family: var(--font-pixel);
+    font-size: 1.5rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.hero-subtitle {
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+/* ONE-LINER - Theme-based subheading below avatar */
+.hero-oneliner {
+    margin-bottom: var(--spacing-md);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    min-height: 60px; /* Prevent layout shift */
+}
+
+.oneliner-text {
+    font-size: 1.125rem;
+    font-weight: 500; /* Medium weight for emphasis */
+    line-height: 1.6;
+    color: var(--color-accent);
+    text-align: center;
+    margin: 0;
+    
+    /* Hide by default */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+/* Show only the active theme's one-liner */
+.oneliner-text.active {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+}
+
+/* CRITICAL FIX: Ensure only ONE one-liner shows at a time */
+/* Hide ALL one-liners that don't have .active class */
+.hero-oneliner .oneliner-text:not(.active) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+}
+
+/* Default fallback: Show Pokémon ONLY if no .active class exists anywhere */
+/* This is a fallback for before JavaScript loads - once JS runs, .active takes over */
+.hero-oneliner .oneliner-text[data-theme-oneliner="pokemon"]:not(.active) {
+    /* Only show if no sibling has .active - but we can't check this in CSS */
+    /* So we rely on JavaScript to always set .active properly */
+    opacity: 1;
+    pointer-events: auto;
+    position: relative;
+}
+
+/* CRITICAL: When Mario or Doraemon is active, hide Pokémon fallback */
+/* Since Pokémon comes first in DOM, we need explicit rules */
+.hero-oneliner .oneliner-text[data-theme-oneliner="mario"].active ~ .oneliner-text[data-theme-oneliner="pokemon"],
+.hero-oneliner .oneliner-text[data-theme-oneliner="doraemon"].active ~ .oneliner-text[data-theme-oneliner="pokemon"] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+}
+
+/* DESCRIPTION - Core information, ALWAYS visible, NEVER changes with theme */
+/* This is NOT the one-liner. This is permanent content. */
+.hero-description {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--color-text);
+    font-weight: 400; /* Regular weight */
+    margin-bottom: var(--spacing-lg);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: color 0.3s ease;
+    /* No position or opacity tricks - always visible */
+}
+
+.hero-description p {
+    margin-bottom: var(--spacing-sm);
+}
+
+.hero-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.hero-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-decoration: none;
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    border-color: var(--color-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    border-color: var(--color-accent);
+    transform: var(--button-transform);
+    outline: none;
+}
+
+.btn-secondary {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border-color: var(--color-accent);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    border-color: var(--color-accent);
+    transform: var(--button-transform);
+    outline: none;
+}
+
+.btn-arrow {
+    font-size: 1rem;
+}
+
+/* ============================================
+   QUICK LINKS
+   ============================================ */
+
+.quick-links {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--spacing-md);
+}
+
+.quick-link {
+    font-family: var(--font-pixel);
+    font-size: 0.625rem;
+    color: var(--color-accent);
+    text-decoration: none;
+    padding: var(--spacing-xs);
+    border-bottom: 2px solid transparent;
+    border-radius: calc(var(--border-radius) / 2);
+    transition: all 0.2s ease;
+}
+
+.quick-link:hover,
+.quick-link:focus {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    outline: none;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.site-footer {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    text-align: center;
+    padding: var(--spacing-md);
+    border-top: var(--border-width) solid var(--color-border);
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .theme-switcher {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .profile-image-container {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .profile-image {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .hero-title {
+        font-size: 1.125rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.75rem;
+    }
+    
+    .oneliner-text {
+        font-size: 1rem;
+    }
+    
+    .hero-description {
+        font-size: 0.9375rem;
+    }
+    
+    .pixel-border {
+        padding: var(--spacing-md);
+        box-shadow: 
+            4px 4px 0 var(--color-secondary),
+            4px 4px 0 0 var(--color-primary);
+    }
+    
+    [data-theme="doraemon"] .pixel-border {
+        box-shadow: 
+            0 4px 8px rgba(74, 144, 226, 0.15),
+            0 2px 4px rgba(74, 144, 226, 0.1);
+    }
+    
+    .nav-link {
+        font-size: 0.625rem;
+        padding: var(--spacing-xs);
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-image-container {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .profile-image {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .hero-title {
+        font-size: 0.875rem;
+    }
+    
+    .oneliner-text {
+        font-size: 0.9375rem;
+    }
+    
+    .hero-description {
+        font-size: 0.875rem;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        font-size: 0.625rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+    
+    .theme-btn {
+        font-size: 0.5rem;
+        padding: 0.375rem 0.625rem;
+    }
+}
+
+/* ============================================
+   CV PAGE STYLES
+   ============================================ */
+
+.cv-main {
+    padding: var(--spacing-lg) var(--spacing-md);
+    min-height: calc(100vh - 200px);
+}
+
+.cv-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* CV Header */
+.cv-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    background-color: var(--color-card-bg);
+    border: var(--border-width) solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    box-shadow: 
+        var(--box-shadow-offset) var(--box-shadow-offset) 0 var(--color-secondary),
+        var(--box-shadow-offset) var(--box-shadow-offset) 0 0 var(--color-primary);
+    transition: all 0.3s ease;
+}
+
+.cv-title {
+    font-family: var(--font-pixel);
+    font-size: 1.75rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.cv-intro {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+}
+
+.cv-intro p {
+    margin-bottom: var(--spacing-xs);
+}
+
+.btn-download {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    text-decoration: none;
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    margin-top: var(--spacing-sm);
+}
+
+.btn-download:hover,
+.btn-download:focus {
+    background-color: var(--color-primary);
+    color: var(--color-accent);
+    transform: var(--button-transform);
+}
+
+/* CV Sections */
+.cv-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.section-title {
+    font-family: var(--font-pixel);
+    font-size: 1.25rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 3px solid var(--color-secondary);
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.pixel-box {
+    background-color: var(--color-card-bg);
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    line-height: 1.8;
+    transition: all 0.3s ease;
+}
+
+/* Experience Items */
+.experience-item {
+    background-color: var(--color-card-bg);
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    transition: all 0.3s ease;
+}
+
+.exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.exp-title {
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+    color: var(--color-primary);
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.exp-badge {
+    font-family: var(--font-pixel);
+    font-size: 0.625rem;
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    padding: var(--spacing-xs);
+    border: 2px solid var(--color-primary);
+    border-radius: calc(var(--border-radius) / 2);
+    transition: all 0.3s ease;
+}
+
+.exp-role {
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-xs);
+    transition: color 0.3s ease;
+}
+
+.exp-meta {
+    font-size: 0.875rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+    transition: color 0.3s ease;
+}
+
+.exp-achievements {
+    list-style: none;
+    padding-left: 0;
+}
+
+.exp-achievements li {
+    padding-left: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    position: relative;
+}
+
+.exp-achievements li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+/* Education Items */
+.education-item {
+    background-color: var(--color-card-bg);
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    transition: all 0.3s ease;
+}
+
+.edu-title {
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.edu-school {
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-xs);
+    transition: color 0.3s ease;
+}
+
+.edu-meta {
+    font-size: 0.875rem;
+    color: var(--color-primary);
+    transition: color 0.3s ease;
+}
+
+/* Skills Section */
+.skills-grid {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.skill-category {
+    background-color: var(--color-card-bg);
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    transition: all 0.3s ease;
+}
+
+.skill-category-title {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.skill-tag {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 2px solid var(--color-primary);
+    border-radius: calc(var(--border-radius) / 2);
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.skill-tag:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* Certifications */
+.certifications-grid {
+    display: grid;
+    gap: var(--spacing-sm);
+}
+
+.cert-item {
+    background-color: var(--color-card-bg);
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    transition: all 0.3s ease;
+}
+
+.cert-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.cert-content {
+    flex: 1;
+}
+
+.cert-name {
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 0.25rem;
+    transition: color 0.3s ease;
+}
+
+.cert-issuer {
+    font-size: 0.875rem;
+    color: var(--color-secondary);
+    transition: color 0.3s ease;
+}
+
+/* Contact Section */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.contact-item {
+    background-color: var(--color-card-bg);
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+.contact-item strong {
+    display: block;
+    color: var(--color-secondary);
+    margin-bottom: 0.25rem;
+    transition: color 0.3s ease;
+}
+
+.contact-item a {
+    color: var(--color-primary);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.contact-item a:hover,
+.contact-item a:focus {
+    color: var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+}
+
+/* ============================================
+   CV PAGE RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .cv-title {
+        font-size: 1.25rem;
+    }
+    
+    .section-title {
+        font-size: 1rem;
+    }
+    
+    .exp-title,
+    .edu-title,
+    .skill-category-title {
+        font-size: 0.75rem;
+    }
+    
+    .cv-header {
+        padding: var(--spacing-md);
+        box-shadow: 
+            4px 4px 0 var(--color-secondary),
+            4px 4px 0 0 var(--color-primary);
+    }
+    
+    [data-theme="doraemon"] .cv-header {
+        box-shadow: 
+            0 4px 8px rgba(74, 144, 226, 0.15),
+            0 2px 4px rgba(74, 144, 226, 0.1);
+    }
+    
+    .exp-header {
+        flex-direction: column;
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   QUEST PAGE STYLES
+   ============================================ */
+
+.quest-main {
+    padding: var(--spacing-lg) var(--spacing-md);
+    min-height: calc(100vh - 200px);
+}
+
+.quest-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Quest Header */
+.quest-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    background-color: var(--color-card-bg);
+    border: var(--border-width) solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    box-shadow: 
+        var(--box-shadow-offset) var(--box-shadow-offset) 0 var(--color-secondary),
+        var(--box-shadow-offset) var(--box-shadow-offset) 0 0 var(--color-primary);
+    transition: all 0.3s ease;
+}
+
+.quest-label {
+    font-family: var(--font-pixel);
+    font-size: 0.625rem;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    transition: color 0.3s ease;
+}
+
+.quest-title {
+    font-family: var(--font-pixel);
+    font-size: 1.75rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+}
+
+.quest-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+    transition: color 0.3s ease;
+}
+
+.quest-meta {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.meta-tag {
+    font-family: var(--font-pixel);
+    font-size: 0.625rem;
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 2px solid var(--color-primary);
+    border-radius: calc(var(--border-radius) / 2);
+    transition: all 0.3s ease;
+}
+
+/* Quest Overview */
+.quest-overview {
+    background-color: var(--color-card-bg);
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    transition: all 0.3s ease;
+}
+
+/* Quest Sections */
+.quest-section {
+    margin-bottom: var(--spacing-md);
+}
+
+/* Details/Summary for Expandable Sections */
+.quest-details {
+    background-color: var(--color-card-bg);
+    border: var(--border-width) var(--border-style) var(--color-primary);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-md);
+    transition: all 0.3s ease;
+}
+
+.quest-details[open] {
+    box-shadow: 
+        4px 4px 0 var(--color-secondary),
+        4px 4px 0 0 var(--color-primary);
+}
+
+[data-theme="doraemon"] .quest-details[open] {
+    box-shadow: 
+        0 8px 16px rgba(74, 144, 226, 0.15),
+        0 2px 4px rgba(74, 144, 226, 0.1);
+}
+
+.quest-summary {
+    font-family: var(--font-pixel);
+    padding: var(--spacing-md);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    background-color: var(--color-bg);
+    border-bottom: 3px solid var(--color-primary);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.quest-summary:hover {
+    background-color: var(--color-accent);
+}
+
+.quest-summary::-webkit-details-marker {
+    display: none;
+}
+
+.quest-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.quest-section-title {
+    font-size: 1rem;
+    color: var(--color-primary);
+    letter-spacing: 0.05em;
+    flex: 1;
+    transition: color 0.3s ease;
+}
+
+.expand-indicator {
+    font-size: 1.5rem;
+    color: var(--color-secondary);
+    font-weight: bold;
+    transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.quest-details[open] .expand-indicator {
+    transform: rotate(45deg);
+}
+
+/* Quest Content */
+.quest-content {
+    padding: var(--spacing-md);
+    line-height: 1.8;
+}
+
+.content-subtitle {
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.quest-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.quest-list li {
+    padding-left: var(--spacing-md);
+    margin-bottom: var(--spacing-xs);
+    position: relative;
+}
+
+.quest-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+/* Strategy Steps */
+.strategy-step {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--color-bg);
+}
+
+.strategy-step:last-child {
+    border-bottom: none;
+}
+
+.step-title {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+/* Stat Box */
+.stat-box {
+    background-color: var(--color-accent);
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    transition: all 0.3s ease;
+}
+
+.stat-box strong {
+    color: var(--color-primary);
+}
+
+/* Outcomes Grid */
+.outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.outcome-card {
+    background-color: var(--color-bg);
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.outcome-stat {
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.outcome-text {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+/* Tools Section */
+.tools-section {
+    background-color: var(--color-card-bg);
+    border: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    transition: all 0.3s ease;
+}
+
+.tools-section .quest-section-title {
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: 0.05em;
+}
+
+.tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.tool-tag {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 2px solid var(--color-primary);
+    border-radius: calc(var(--border-radius) / 2);
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.tool-tag:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* Quest Actions */
+.quest-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--spacing-xl);
+}
+
+/* ============================================
+   QUEST PAGE RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .quest-title {
+        font-size: 1.25rem;
+    }
+    
+    .quest-section-title {
+        font-size: 0.875rem;
+    }
+    
+    .quest-summary {
+        padding: var(--spacing-sm);
+    }
+    
+    .quest-content {
+        padding: var(--spacing-sm);
+    }
+    
+    .quest-header {
+        padding: var(--spacing-md);
+        box-shadow: 
+            4px 4px 0 var(--color-secondary),
+            4px 4px 0 0 var(--color-primary);
+    }
+    
+    [data-theme="doraemon"] .quest-header {
+        box-shadow: 
+            0 4px 8px rgba(74, 144, 226, 0.15),
+            0 2px 4px rgba(74, 144, 226, 0.1);
+    }
+    
+    .outcomes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .quest-icon {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .quest-title {
+        font-size: 1rem;
+    }
+    
+    .quest-subtitle {
+        font-size: 1rem;
+    }
+    
+    .quest-overview {
+        font-size: 1rem;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+/* Focus styles for keyboard navigation */
+a:focus,
+button:focus {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Ensure text remains readable */
+::selection {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
