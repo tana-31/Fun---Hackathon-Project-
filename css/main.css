@@ -88,8 +88,428 @@
 
 /* ============================================
    THEME-SPECIFIC ENHANCEMENTS
-   Clean, minimal approach - let colors speak
+   Full commitment to each theme's visual language
    ============================================ */
+
+/* ============================================
+   POKÉMON THEME - Trainer Card / Game UI
+   ============================================ */
+
+/* Pokémon Background - Pokéball-inspired circles */
+[data-theme="pokemon"] .hero-section {
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(42, 117, 187, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(247, 208, 70, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(42, 117, 187, 0.05) 0%, transparent 60%),
+        #ffffff;
+    background-size: 400px 400px, 350px 350px, 500px 500px;
+    background-position: 0 0, 100px 100px, 200px 200px;
+}
+
+/* Pokémon Cards - Thick blue outlines, layered borders */
+[data-theme="pokemon"] .pixel-border,
+[data-theme="pokemon"] .experience-item,
+[data-theme="pokemon"] .education-item,
+[data-theme="pokemon"] .skill-category,
+[data-theme="pokemon"] .cert-item,
+[data-theme="pokemon"] .contact-item {
+    border: 4px solid var(--color-accent) !important;
+    border-radius: 16px !important;
+    box-shadow: 
+        0 8px 16px rgba(42, 117, 187, 0.15),
+        0 0 0 2px var(--color-primary),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    background: linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);
+    transition: all 0.3s ease;
+}
+
+[data-theme="pokemon"] .pixel-border:hover,
+[data-theme="pokemon"] .experience-item:hover,
+[data-theme="pokemon"] .education-item:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 
+        0 12px 24px rgba(42, 117, 187, 0.25),
+        0 0 0 3px var(--color-primary),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+/* Pokémon Buttons - Pill-shaped, bold borders */
+[data-theme="pokemon"] .btn-primary,
+[data-theme="pokemon"] .btn-secondary {
+    border-radius: 50px !important;
+    border-width: 4px !important;
+    border-color: var(--color-accent) !important;
+    font-weight: 600;
+    box-shadow: 
+        0 4px 8px rgba(42, 117, 187, 0.2),
+        0 0 0 2px var(--color-primary);
+    transition: all 0.2s ease;
+}
+
+[data-theme="pokemon"] .btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #f5c842 100%);
+    border-color: var(--color-accent) !important;
+}
+
+[data-theme="pokemon"] .btn-primary:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 6px 12px rgba(42, 117, 187, 0.3),
+        0 0 0 3px var(--color-primary),
+        0 0 20px rgba(247, 208, 70, 0.4);
+}
+
+[data-theme="pokemon"] .btn-secondary:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 6px 12px rgba(42, 117, 187, 0.3),
+        0 0 0 3px var(--color-primary);
+}
+
+/* Pokémon Profile Image - Card-style border */
+[data-theme="pokemon"] .profile-image {
+    border: 5px solid var(--color-accent) !important;
+    border-radius: 20px !important;
+    box-shadow: 
+        0 8px 16px rgba(42, 117, 187, 0.2),
+        0 0 0 3px var(--color-primary),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+/* Pokémon Navigation - Card-style */
+[data-theme="pokemon"] .main-nav {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    border-bottom: 5px solid var(--color-accent);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="pokemon"] .nav-link {
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+}
+
+[data-theme="pokemon"] .nav-link:hover {
+    background: rgba(247, 208, 70, 0.2);
+    border: 3px solid var(--color-primary);
+}
+
+[data-theme="pokemon"] .nav-link.active {
+    background: var(--color-primary);
+    color: var(--color-text);
+    border: 3px solid var(--color-accent);
+}
+
+/* Pokémon Theme Button - Card-style */
+[data-theme="pokemon"] .theme-switcher {
+    background: rgba(42, 117, 187, 0.15);
+    border: 2px solid var(--color-accent);
+    border-radius: 25px;
+    padding: 0.5rem;
+}
+
+[data-theme="pokemon"] .theme-btn {
+    border-radius: 20px;
+    border: 2px solid transparent;
+}
+
+[data-theme="pokemon"] .theme-btn:hover {
+    background: rgba(247, 208, 70, 0.2);
+    border-color: var(--color-primary);
+    transform: scale(1.05);
+}
+
+[data-theme="pokemon"] .theme-btn.active {
+    background: var(--color-primary);
+    border: 3px solid var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-primary), 0 4px 8px rgba(42, 117, 187, 0.3);
+    transform: scale(1.05);
+}
+
+/* ============================================
+   MARIO THEME - Game Level / Platform Feel
+   ============================================ */
+
+/* Mario Background - Pixel grid pattern */
+[data-theme="mario"] .hero-section {
+    background: 
+        repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(229, 37, 33, 0.03) 20px, rgba(229, 37, 33, 0.03) 21px),
+        repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(30, 78, 216, 0.03) 20px, rgba(30, 78, 216, 0.03) 21px),
+        #ffffff;
+    background-size: 20px 20px;
+}
+
+/* Mario Cards - Platform-style, chunky borders */
+[data-theme="mario"] .pixel-border,
+[data-theme="mario"] .experience-item,
+[data-theme="mario"] .education-item,
+[data-theme="mario"] .skill-category,
+[data-theme="mario"] .cert-item,
+[data-theme="mario"] .contact-item {
+    border: 5px solid var(--color-primary) !important;
+    border-radius: 0 !important;
+    box-shadow: 
+        8px 8px 0 var(--color-accent),
+        8px 8px 0 0 var(--color-primary);
+    background: #ffffff;
+    transition: all 0.15s ease;
+}
+
+[data-theme="mario"] .pixel-border:hover,
+[data-theme="mario"] .experience-item:hover,
+[data-theme="mario"] .education-item:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 
+        10px 10px 0 var(--color-accent),
+        10px 10px 0 0 var(--color-primary);
+}
+
+/* Mario Buttons - Chunky, bold, bounce effect */
+[data-theme="mario"] .btn-primary,
+[data-theme="mario"] .btn-secondary {
+    border-radius: 0 !important;
+    border-width: 5px !important;
+    border-color: var(--color-primary) !important;
+    font-weight: 700;
+    box-shadow: 
+        4px 4px 0 var(--color-accent),
+        4px 4px 0 0 var(--color-primary);
+    transition: all 0.1s ease;
+}
+
+[data-theme="mario"] .btn-primary {
+    background: var(--color-primary);
+}
+
+[data-theme="mario"] .btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 
+        6px 6px 0 var(--color-accent),
+        6px 6px 0 0 var(--color-primary);
+}
+
+[data-theme="mario"] .btn-secondary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 
+        6px 6px 0 var(--color-accent),
+        6px 6px 0 0 var(--color-primary);
+}
+
+[data-theme="mario"] .btn-primary:active,
+[data-theme="mario"] .btn-secondary:active {
+    transform: translate(1px, 1px);
+    box-shadow: 
+        2px 2px 0 var(--color-accent),
+        2px 2px 0 0 var(--color-primary);
+}
+
+/* Mario Profile Image - Pixel-perfect border */
+[data-theme="mario"] .profile-image {
+    border: 6px solid var(--color-primary) !important;
+    border-radius: 0 !important;
+    box-shadow: 
+        6px 6px 0 var(--color-accent),
+        6px 6px 0 0 var(--color-primary);
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Mario Navigation - Platform-style */
+[data-theme="mario"] .main-nav {
+    background: var(--color-text);
+    border-bottom: 6px solid var(--color-accent);
+    box-shadow: 0 4px 0 var(--color-primary);
+}
+
+[data-theme="mario"] .nav-link {
+    border-radius: 0;
+    padding: 0.5rem 1rem;
+}
+
+[data-theme="mario"] .nav-link:hover {
+    background: var(--color-primary);
+    color: var(--color-text);
+    border: 4px solid var(--color-accent);
+    transform: translateY(-2px);
+}
+
+[data-theme="mario"] .nav-link.active {
+    background: var(--color-primary);
+    color: var(--color-text);
+    border-bottom: 4px solid var(--color-accent);
+}
+
+/* Mario Theme Button - Chunky style */
+[data-theme="mario"] .theme-switcher {
+    background: rgba(30, 78, 216, 0.15);
+    border: 3px solid var(--color-accent);
+    border-radius: 0;
+    padding: 0.5rem;
+}
+
+[data-theme="mario"] .theme-btn {
+    border-radius: 0;
+    border: 3px solid transparent;
+}
+
+[data-theme="mario"] .theme-btn:hover {
+    background: rgba(229, 37, 33, 0.2);
+    border-color: var(--color-primary);
+    transform: translate(-1px, -1px);
+}
+
+[data-theme="mario"] .theme-btn.active {
+    background: var(--color-primary);
+    border: 4px solid var(--color-accent);
+    box-shadow: 3px 3px 0 var(--color-accent);
+    transform: translate(-1px, -1px);
+}
+
+[data-theme="mario"] .theme-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--color-accent);
+}
+
+/* ============================================
+   DORAEMON THEME - Soft, Rounded, Cloud-like
+   ============================================ */
+
+/* Doraemon Background - Clouds and soft circles */
+[data-theme="doraemon"] .hero-section {
+    background: 
+        radial-gradient(ellipse at 10% 20%, rgba(59, 175, 218, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(59, 175, 218, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 60%),
+        #f8f9fa;
+    background-size: 600px 400px, 500px 350px, 800px 600px;
+    background-position: 0 0, 200px 150px, 100px 100px;
+    animation: floatBackground 20s ease-in-out infinite;
+}
+
+@keyframes floatBackground {
+    0%, 100% { background-position: 0 0, 200px 150px, 100px 100px; }
+    50% { background-position: 50px 30px, 250px 180px, 150px 130px; }
+}
+
+/* Doraemon Cards - Bubble-like, very rounded */
+[data-theme="doraemon"] .pixel-border,
+[data-theme="doraemon"] .experience-item,
+[data-theme="doraemon"] .education-item,
+[data-theme="doraemon"] .skill-category,
+[data-theme="doraemon"] .cert-item,
+[data-theme="doraemon"] .contact-item {
+    border: 3px solid var(--color-primary) !important;
+    border-radius: 30px !important;
+    box-shadow: 
+        0 12px 24px rgba(59, 175, 218, 0.15),
+        0 4px 8px rgba(59, 175, 218, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    background: linear-gradient(to bottom, #ffffff 0%, #fafbfc 100%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="doraemon"] .pixel-border:hover,
+[data-theme="doraemon"] .experience-item:hover,
+[data-theme="doraemon"] .education-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 
+        0 16px 32px rgba(59, 175, 218, 0.2),
+        0 6px 12px rgba(59, 175, 218, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Doraemon Buttons - Very rounded, floaty */
+[data-theme="doraemon"] .btn-primary,
+[data-theme="doraemon"] .btn-secondary {
+    border-radius: 50px !important;
+    border-width: 3px !important;
+    border-color: var(--color-primary) !important;
+    font-weight: 500;
+    box-shadow: 
+        0 6px 12px rgba(59, 175, 218, 0.2),
+        0 2px 4px rgba(59, 175, 218, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="doraemon"] .btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #2a9fd4 100%);
+}
+
+[data-theme="doraemon"] .btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 20px rgba(59, 175, 218, 0.3),
+        0 4px 8px rgba(59, 175, 218, 0.2);
+}
+
+[data-theme="doraemon"] .btn-secondary:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 20px rgba(59, 175, 218, 0.3),
+        0 4px 8px rgba(59, 175, 218, 0.2);
+    background: rgba(59, 175, 218, 0.1);
+}
+
+/* Doraemon Profile Image - Bubble-style */
+[data-theme="doraemon"] .profile-image {
+    border: 4px solid var(--color-primary) !important;
+    border-radius: 50% !important;
+    box-shadow: 
+        0 12px 24px rgba(59, 175, 218, 0.2),
+        0 4px 8px rgba(59, 175, 218, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Doraemon Navigation - Soft and rounded */
+[data-theme="doraemon"] .main-nav {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-bottom: 3px solid var(--color-primary);
+    box-shadow: 0 4px 12px rgba(59, 175, 218, 0.1);
+}
+
+[data-theme="doraemon"] .nav-link {
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+[data-theme="doraemon"] .nav-link:hover {
+    background: rgba(59, 175, 218, 0.2);
+    border: 3px solid var(--color-primary);
+    transform: translateY(-2px);
+}
+
+[data-theme="doraemon"] .nav-link.active {
+    background: var(--color-primary);
+    color: var(--color-text);
+    border: 3px solid var(--color-primary);
+}
+
+/* Doraemon Theme Button - Rounded style */
+[data-theme="doraemon"] .theme-switcher {
+    background: rgba(59, 175, 218, 0.15);
+    border: 2px solid var(--color-primary);
+    border-radius: 30px;
+    padding: 0.5rem;
+}
+
+[data-theme="doraemon"] .theme-btn {
+    border-radius: 25px;
+    border: 2px solid transparent;
+}
+
+[data-theme="doraemon"] .theme-btn:hover {
+    background: rgba(59, 175, 218, 0.2);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+[data-theme="doraemon"] .theme-btn.active {
+    background: var(--color-primary);
+    border: 3px solid var(--color-primary);
+    box-shadow: 0 4px 12px rgba(59, 175, 218, 0.3);
+    transform: translateY(-2px);
+}
 
 /* Doraemon theme - Special handling for white accent visibility */
 [data-theme="doraemon"] .btn-primary:hover,
@@ -192,6 +612,99 @@ body {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+}
+
+/* ============================================
+   LOGO - Theme-based, left side of nav
+   ============================================ */
+
+.nav-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-bg);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 3px solid transparent;
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    min-width: 50px;
+    height: 40px;
+}
+
+.nav-logo:hover,
+.nav-logo:focus {
+    outline: none;
+    transform: scale(1.05);
+}
+
+.logo-text {
+    display: block;
+    letter-spacing: 0.1em;
+    transition: all 0.3s ease;
+}
+
+/* Pokémon Logo - Rounded badge/pill, yellow + blue */
+[data-theme="pokemon"] .nav-logo,
+.nav-logo {
+    /* Default Pokémon style (also applies to :root) */
+    background: linear-gradient(135deg, var(--color-primary) 0%, #f5c842 100%);
+    border: 3px solid var(--color-accent);
+    border-radius: 20px;
+    box-shadow: 
+        0 0 0 2px var(--color-primary),
+        0 4px 8px rgba(42, 117, 187, 0.3);
+    color: var(--color-text);
+}
+
+[data-theme="pokemon"] .nav-logo:hover {
+    box-shadow: 
+        0 0 0 3px var(--color-primary),
+        0 6px 12px rgba(42, 117, 187, 0.4);
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* Mario Logo - Chunky, red primary, pixel style */
+[data-theme="mario"] .nav-logo {
+    background: var(--color-primary);
+    border: 4px solid var(--color-accent);
+    border-radius: 0;
+    box-shadow: 
+        3px 3px 0 var(--color-accent),
+        3px 3px 0 0 var(--color-primary);
+    color: var(--color-text);
+    font-weight: 900;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="mario"] .nav-logo:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 
+        5px 5px 0 var(--color-accent),
+        5px 5px 0 0 var(--color-primary);
+}
+
+/* Doraemon Logo - Very rounded, light blue + white, soft */
+[data-theme="doraemon"] .nav-logo {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #2a9fd4 100%);
+    border: 3px solid var(--color-primary);
+    border-radius: 30px;
+    box-shadow: 
+        0 6px 12px rgba(59, 175, 218, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+[data-theme="doraemon"] .nav-logo:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 8px 16px rgba(59, 175, 218, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .nav-links {
@@ -344,6 +857,40 @@ body {
     transition: color 0.3s ease;
 }
 
+/* Pokémon Typography - Bold, game-inspired */
+[data-theme="pokemon"] .hero-title {
+    text-shadow: 
+        2px 2px 0 var(--color-accent),
+        4px 4px 0 rgba(42, 117, 187, 0.3);
+}
+
+[data-theme="pokemon"] .hero-subtitle {
+    text-shadow: 1px 1px 0 rgba(42, 117, 187, 0.2);
+}
+
+/* Mario Typography - Pixel-perfect, bold */
+[data-theme="mario"] .hero-title {
+    text-shadow: 
+        3px 3px 0 var(--color-accent),
+        6px 6px 0 rgba(30, 78, 216, 0.3);
+    font-weight: 900;
+}
+
+[data-theme="mario"] .hero-subtitle {
+    text-shadow: 2px 2px 0 rgba(30, 78, 216, 0.2);
+    font-weight: 700;
+}
+
+/* Doraemon Typography - Soft, friendly */
+[data-theme="doraemon"] .hero-title {
+    text-shadow: 0 2px 4px rgba(59, 175, 218, 0.2);
+    font-weight: 600;
+}
+
+[data-theme="doraemon"] .hero-subtitle {
+    text-shadow: 0 1px 2px rgba(59, 175, 218, 0.15);
+}
+
 /* ONE-LINER - Theme-based subheading below avatar */
 .hero-oneliner {
     margin-bottom: var(--spacing-md);
@@ -404,6 +951,46 @@ body {
     opacity: 0 !important;
     pointer-events: none !important;
     position: absolute !important;
+}
+
+/* DORAEMON THEME FIX: One-liner visibility issue */
+/* Doraemon accent is white (#FFFFFF) which is invisible on white background */
+/* Use primary color (light blue) instead for sufficient contrast */
+[data-theme="doraemon"] .oneliner-text {
+    color: var(--color-primary) !important; /* Use light blue (#3BAFDA) instead of white */
+}
+
+/* Pokémon One-liner - Card-style badge appearance */
+[data-theme="pokemon"] .oneliner-text.active {
+    background: rgba(42, 117, 187, 0.08);
+    border: 2px solid var(--color-accent);
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    box-shadow: 
+        0 4px 8px rgba(42, 117, 187, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Mario One-liner - Platform-style */
+[data-theme="mario"] .oneliner-text.active {
+    background: rgba(229, 37, 33, 0.1);
+    border: 3px solid var(--color-primary);
+    border-radius: 0;
+    padding: 0.75rem 1.5rem;
+    box-shadow: 
+        3px 3px 0 var(--color-accent),
+        3px 3px 0 0 var(--color-primary);
+}
+
+/* Doraemon One-liner - Soft bubble appearance */
+[data-theme="doraemon"] .oneliner-text.active {
+    background: rgba(59, 175, 218, 0.1);
+    border: 2px solid var(--color-primary);
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    box-shadow: 
+        0 6px 12px rgba(59, 175, 218, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 /* DESCRIPTION - Core information, ALWAYS visible, NEVER changes with theme */
@@ -520,6 +1107,57 @@ body {
     outline: none;
 }
 
+/* Pokémon Quick Links - Card-style badges */
+[data-theme="pokemon"] .quick-link {
+    background: rgba(42, 117, 187, 0.1);
+    border: 2px solid var(--color-accent);
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s ease;
+}
+
+[data-theme="pokemon"] .quick-link:hover {
+    background: var(--color-primary);
+    color: var(--color-text);
+    border-color: var(--color-primary);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 8px rgba(42, 117, 187, 0.2);
+}
+
+/* Mario Quick Links - Platform-style */
+[data-theme="mario"] .quick-link {
+    background: transparent;
+    border: 3px solid var(--color-accent);
+    border-radius: 0;
+    padding: 0.5rem 1rem;
+    transition: all 0.1s ease;
+}
+
+[data-theme="mario"] .quick-link:hover {
+    background: var(--color-primary);
+    color: var(--color-text);
+    border-color: var(--color-primary);
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--color-accent);
+}
+
+/* Doraemon Quick Links - Soft rounded badges */
+[data-theme="doraemon"] .quick-link {
+    background: rgba(59, 175, 218, 0.1);
+    border: 2px solid var(--color-primary);
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+[data-theme="doraemon"] .quick-link:hover {
+    background: var(--color-primary);
+    color: var(--color-text);
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(59, 175, 218, 0.2);
+}
+
 /* ============================================
    FOOTER
    ============================================ */
@@ -534,25 +1172,55 @@ body {
     transition: all 0.3s ease;
 }
 
+/* Pokémon Footer - Card-style border */
+[data-theme="pokemon"] .site-footer {
+    border-top: 5px solid var(--color-accent);
+    box-shadow: 0 -4px 8px rgba(42, 117, 187, 0.1);
+}
+
+/* Mario Footer - Platform-style */
+[data-theme="mario"] .site-footer {
+    border-top: 6px solid var(--color-accent);
+    box-shadow: 0 -4px 0 var(--color-primary);
+}
+
+/* Doraemon Footer - Soft rounded */
+[data-theme="doraemon"] .site-footer {
+    border-top: 3px solid var(--color-primary);
+    box-shadow: 0 -4px 12px rgba(59, 175, 218, 0.1);
+}
+
 /* ============================================
    RESPONSIVE DESIGN
    ============================================ */
 
 @media (max-width: 768px) {
     .nav-container {
-        flex-direction: column;
+        flex-direction: row;
         gap: var(--spacing-sm);
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .nav-logo {
+        font-size: 0.875rem;
+        padding: 0.375rem 0.75rem;
+        height: 36px;
+        min-width: 45px;
+        flex-shrink: 0;
     }
     
     .nav-links {
-        width: 100%;
+        flex: 1;
         justify-content: center;
+        order: 2;
     }
     
     .theme-switcher {
-        width: 100%;
-        justify-content: center;
+        flex-shrink: 0;
+        order: 3;
     }
+}
     
     .profile-image-container {
         width: 150px;
@@ -610,6 +1278,13 @@ body {
 }
 
 @media (max-width: 480px) {
+    .nav-logo {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+        height: 32px;
+        min-width: 40px;
+    }
+    
     .profile-image-container {
         width: 120px;
         height: 120px;
@@ -1399,5 +2074,10 @@ button:focus {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+    
+    /* Stop Doraemon background animation */
+    [data-theme="doraemon"] .hero-section {
+        animation: none !important;
     }
 }
