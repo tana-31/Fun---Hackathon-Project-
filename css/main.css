@@ -1016,6 +1016,36 @@ body {
     margin-bottom: 0;
 }
 
+/* HERO AUDIO CARD - Featured talk */
+.hero-audio-card {
+    margin: var(--spacing-md) auto var(--spacing-lg);
+    max-width: 600px;
+    background-color: var(--color-card-bg);
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    text-align: left;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.audio-title {
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-primary);
+}
+
+.audio-subtitle {
+    font-size: 0.9375rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text);
+}
+
+.hero-audio {
+    width: 100%;
+}
+
 /* ============================================
    BUTTONS
    ============================================ */
