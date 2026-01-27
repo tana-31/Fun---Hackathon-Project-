@@ -14,9 +14,9 @@ Each theme now shows its own dedicated avatar:
 
 | Theme | Avatar File | Display |
 |-------|------------|---------|
-| 🎮 **Mario** | `avatar-mario.png` | Square, pixelated style |
-| ⚡ **Pokémon** | `avatar-pokemon.png` | Circular, card-like |
-| 🔵 **Doraemon** | `avatar-doraemon.png` | Circular, soft shadows |
+| 🎮 **Mario** | `avatar-mario.webp` | Square, pixelated style |
+| ⚡ **Pokémon** | `avatar-pokemon.webp` | Circular, card-like |
+| 🔵 **Doraemon** | `avatar-doraemon.webp` | Circular, soft shadows |
 
 ---
 
@@ -91,9 +91,9 @@ Each theme now shows its own dedicated avatar:
 ```html
 <div class="profile-image-container">
     <!-- All three images stacked -->
-    <img src="avatar-mario.png" data-theme-image="mario" class="profile-image">
-    <img src="avatar-pokemon.png" data-theme-image="pokemon" class="profile-image">
-    <img src="avatar-doraemon.png" data-theme-image="doraemon" class="profile-image">
+    <img src="avatar-mario.webp" data-theme-image="mario" class="profile-image">
+    <img src="avatar-pokemon.webp" data-theme-image="pokemon" class="profile-image">
+    <img src="avatar-doraemon.webp" data-theme-image="doraemon" class="profile-image">
 </div>
 ```
 
@@ -157,9 +157,9 @@ See `THEME_IMAGES_GUIDE.md` for complete testing checklist including:
 
 **1. Preloading**
 ```html
-<link rel="preload" href="avatar-mario.png" as="image">
-<link rel="preload" href="avatar-pokemon.png" as="image">
-<link rel="preload" href="avatar-doraemon.png" as="image">
+<link rel="preload" href="avatar-mario.webp" as="image">
+<link rel="preload" href="avatar-pokemon.webp" as="image">
+<link rel="preload" href="avatar-doraemon.webp" as="image">
 ```
 All avatars load immediately → No delay when switching
 
@@ -238,7 +238,7 @@ All avatar sizes maintain aspect ratio and center alignment:
 To use your own avatars:
 
 1. Prepare three images (same dimensions, 1:1 ratio)
-2. Name them: `avatar-mario.png`, `avatar-pokemon.png`, `avatar-doraemon.png`
+2. Name them: `avatar-mario.webp`, `avatar-pokemon.webp`, `avatar-doraemon.webp`
 3. Place in project root (same folder as `index.html`)
 4. Refresh page → Done!
 

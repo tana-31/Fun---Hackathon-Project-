@@ -18,7 +18,7 @@ Your portfolio now features **three distinct themes**, each with:
 - Primary: **Yellow** `#F7D046`
 - Accent: **Blue** `#2A75BB`
 
-**Avatar:** `avatar-pokemon.png`
+**Avatar:** `avatar-pokemon.webp`
 
 **One-liner:**
 > "I explore problems, train my skills, and evolve ideas into usable designs."
@@ -33,7 +33,7 @@ Your portfolio now features **three distinct themes**, each with:
 - Primary: **Red** `#E52521`
 - Accent: **Blue** `#1E4ED8`
 
-**Avatar:** `avatar-mario.png`
+**Avatar:** `avatar-mario.webp`
 
 **One-liner:**
 > "I jump into problems, clear obstacles, and design smooth user journeys."
@@ -48,7 +48,7 @@ Your portfolio now features **three distinct themes**, each with:
 - Primary: **Light Blue** `#3BAFDA`
 - Accent: **White** `#FFFFFF`
 
-**Avatar:** `avatar-doraemon.png`
+**Avatar:** `avatar-doraemon.webp`
 
 **One-liner:**
 > "I use simple ideas and smart design to solve everyday user problems."

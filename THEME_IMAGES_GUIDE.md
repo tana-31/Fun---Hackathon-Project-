@@ -12,9 +12,9 @@ Your portfolio now displays **different avatar images** based on the active them
 
 Each theme has its own dedicated avatar:
 
-1. **🎮 Mario Theme** → `avatar-mario.png`
-2. **⚡ Pokémon Theme** → `avatar-pokemon.png`
-3. **🔵 Doraemon Theme** → `avatar-doraemon.png`
+1. **🎮 Mario Theme** → `avatar-mario.webp`
+2. **⚡ Pokémon Theme** → `avatar-pokemon.webp`
+3. **🔵 Doraemon Theme** → `avatar-doraemon.webp`
 
 ### Automatic Switching
 
@@ -76,13 +76,13 @@ When you click a theme button:
 ```html
 <div class="profile-image-container">
     <!-- Mario theme avatar -->
-    <img src="avatar-mario.png" data-theme-image="mario" class="profile-image">
+    <img src="avatar-mario.webp" data-theme-image="mario" class="profile-image">
     
     <!-- Pokémon theme avatar -->
-    <img src="avatar-pokemon.png" data-theme-image="pokemon" class="profile-image">
+    <img src="avatar-pokemon.webp" data-theme-image="pokemon" class="profile-image">
     
     <!-- Doraemon theme avatar -->
-    <img src="avatar-doraemon.png" data-theme-image="doraemon" class="profile-image">
+    <img src="avatar-doraemon.webp" data-theme-image="doraemon" class="profile-image">
 </div>
 ```
 
@@ -166,9 +166,9 @@ function switchThemeImage(theme) {
 ### Load Performance
 ```html
 <!-- Preload all avatars for smooth switching -->
-<link rel="preload" href="avatar-mario.png" as="image">
-<link rel="preload" href="avatar-pokemon.png" as="image">
-<link rel="preload" href="avatar-doraemon.png" as="image">
+<link rel="preload" href="avatar-mario.webp" as="image">
+<link rel="preload" href="avatar-pokemon.webp" as="image">
+<link rel="preload" href="avatar-doraemon.webp" as="image">
 ```
 
 ---
@@ -220,7 +220,7 @@ function switchThemeImage(theme) {
 **Check:**
 - Browser console (F12) for JavaScript errors
 - All three avatar files exist in root directory
-- File names exactly match: `avatar-mario.png`, `avatar-pokemon.png`, `avatar-doraemon.png`
+- File names exactly match: `avatar-mario.webp`, `avatar-pokemon.webp`, `avatar-doraemon.webp`
 
 **Fix:**
 - Hard refresh (Ctrl+Shift+R or Cmd+Shift+R)
@@ -314,9 +314,9 @@ To replace with your own images:
 
 1. **Prepare three images** (one per theme)
 2. **Name them correctly:**
-   - `avatar-mario.png`
-   - `avatar-pokemon.png`
-   - `avatar-doraemon.png`
+   - `avatar-mario.webp`
+   - `avatar-pokemon.webp`
+   - `avatar-doraemon.webp`
 3. **Place in project root** (same folder as `index.html`)
 4. **Refresh page** - New images load automatically!
 

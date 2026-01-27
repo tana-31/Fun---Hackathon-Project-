@@ -95,9 +95,9 @@ const THEMES = {
 **Reordered avatar images:**
 ```html
 <!-- Pokémon avatar now first (default) -->
-<img src="avatar-pokemon.png" data-theme-image="pokemon">
-<img src="avatar-mario.png" data-theme-image="mario">
-<img src="avatar-doraemon.png" data-theme-image="doraemon">
+<img src="avatar-pokemon.webp" data-theme-image="pokemon">
+<img src="avatar-mario.webp" data-theme-image="mario">
+<img src="avatar-doraemon.webp" data-theme-image="doraemon">
 ```
 
 **Reordered text content:**
@@ -111,9 +111,9 @@ const THEMES = {
 **Reordered image preloads:**
 ```html
 <!-- Pokémon loads first (priority) -->
-<link rel="preload" href="avatar-pokemon.png" as="image">
-<link rel="preload" href="avatar-mario.png" as="image">
-<link rel="preload" href="avatar-doraemon.png" as="image">
+<link rel="preload" href="avatar-pokemon.webp" as="image">
+<link rel="preload" href="avatar-mario.webp" as="image">
+<link rel="preload" href="avatar-doraemon.webp" as="image">
 ```
 
 ### 3. **css/main.css**

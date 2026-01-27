@@ -29,9 +29,9 @@ The Hero section now contains **ALL required elements** in the correct order.
 **Content:** Three `<img>` tags (Pokémon/Mario/Doraemon)  
 **Behavior:** ✅ **Changes with theme** (smooth fade transition)  
 **Files:**
-- `avatar-pokemon.png` (default)
-- `avatar-mario.png`
-- `avatar-doraemon.png`
+- `avatar-pokemon.webp` (default)
+- `avatar-mario.webp`
+- `avatar-doraemon.webp`
 
 ---
 
@@ -201,9 +201,9 @@ The Hero section now contains **ALL required elements** in the correct order.
     
     <!-- 3. AVATAR - Theme-based -->
     <div class="profile-image-container">
-        <img data-theme-image="pokemon" src="avatar-pokemon.png">
-        <img data-theme-image="mario" src="avatar-mario.png">
-        <img data-theme-image="doraemon" src="avatar-doraemon.png">
+        <img data-theme-image="pokemon" src="avatar-pokemon.webp">
+        <img data-theme-image="mario" src="avatar-mario.webp">
+        <img data-theme-image="doraemon" src="avatar-doraemon.webp">
     </div>
     
     <!-- 4. ONE-LINER - Theme-based, below avatar -->

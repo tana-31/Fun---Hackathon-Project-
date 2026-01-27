@@ -13,7 +13,7 @@
    - ✅ Background: **White/clean**
 
 3. **Check avatar:**
-   - ✅ Shows: `avatar-pokemon.png`
+   - ✅ Shows: `avatar-pokemon.webp`
 
 4. **Check one-liner:**
    - ✅ Text: *"I explore problems, train my skills, and evolve ideas into usable designs."*
@@ -33,7 +33,7 @@
    - ✅ Active theme button: **Red**
 
 3. **Check avatar:**
-   - ✅ Switches to: `avatar-mario.png`
+   - ✅ Switches to: `avatar-mario.webp`
    - ✅ Smooth fade transition
 
 4. **Check one-liner:**
@@ -55,7 +55,7 @@
    - ✅ Background: **Soft gray** (#f8f9fa)
 
 3. **Check avatar:**
-   - ✅ Switches to: `avatar-doraemon.png`
+   - ✅ Switches to: `avatar-doraemon.webp`
    - ✅ Smooth fade transition
 
 4. **Check one-liner:**
